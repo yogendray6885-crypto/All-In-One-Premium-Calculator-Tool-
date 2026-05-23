@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All In One Premium Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    overflow-x:hidden;
+    color:#fff;
+    position:relative;
+}
+
+/* Background Glow */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#8b5cf6;
+    border-radius:50%;
+    top:-120px;
+    left:-120px;
+    filter:blur(140px);
+    opacity:.35;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#06b6d4;
+    border-radius:50%;
+    bottom:-120px;
+    right:-120px;
+    filter:blur(140px);
+    opacity:.3;
+}
+
+.container{
+    width:95%;
+    max-width:1300px;
+    margin:auto;
+    padding:40px 0;
+    position:relative;
+    z-index:2;
+}
+
+.main-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.main-title h1{
+    font-size:3.5rem;
+    font-weight:800;
+    line-height:1.2;
+
+    background:linear-gradient(
+    to right,
+    #ffffff,
+    #60a5fa,
+    #c084fc,
+    #22d3ee
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.main-title p{
+    margin-top:14px;
+    color:#dbeafe;
+    font-size:1.05rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:30px;
+    padding:28px;
+    backdrop-filter:blur(20px);
+    transition:.4s;
+    box-shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.45),
+    0 0 25px rgba(139,92,246,.25);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    top:-70px;
+    right:-70px;
+}
+
+.card h2{
+    font-size:1.5rem;
+    margin-bottom:10px;
+
+    background:linear-gradient(
+    to right,
+    #fff,
+    #93c5fd,
+    #c084fc
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.card-desc{
+    color:#cbd5e1;
+    font-size:.92rem;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#dbeafe;
+    font-size:.95rem;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.08);
+    color:#fff;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+input:focus,
+select:focus{
+    border-color:#8b5cf6;
+    box-shadow:0 0 20px rgba(139,92,246,.35);
+}
+
+select option{
+    background:#111827;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:16px;
+    color:#fff;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+
+    background:linear-gradient(
+    135deg,
+    #7c3aed,
+    #3b82f6,
+    #06b6d4
+    );
+
+    background-size:200% 200%;
+    animation:gradientMove 5s infinite;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(59,130,246,.35);
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+.result{
+    margin-top:18px;
+    padding:16px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    line-height:1.9;
+    color:#fff;
+}
+
+.footer{
+    text-align:center;
+    margin-top:45px;
+    color:#94a3b8;
+    font-size:.95rem;
+}
+
+@media(max-width:768px){
+
+    .main-title h1{
+        font-size:2.2rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="main-title">
+        <h1>All In One Premium Calculator</h1>
+
+        <p>
+            Modern Financial & Health Calculator Tool
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <!-- SIP -->
+
+        <div class="card">
+
+            <h2>📈 SIP Calculator</h2>
+
+            <p class="card-desc">
+                Calculate investment growth with advanced SIP analytics.
+            </p>
+
+            <div class="input-group">
+                <label>Monthly Investment (₹)</label>
+                <input type="number" id="sipAmount" placeholder="5000">
+            </div>
+
+            <div class="input-group">
+                <label>Expected Return (%)</label>
+                <input type="number" id="sipRate" placeholder="12">
+            </div>
+
+            <div class="input-group">
+                <label>Time Period (Years)</label>
+                <input type="number" id="sipYears" placeholder="10">
+            </div>
+
+            <button onclick="calculateSIP()">
+                Calculate SIP
+            </button>
+
+            <div class="result" id="sipResult">
+                SIP result will appear here.
+            </div>
+
+        </div>
+
+        <!-- GST -->
+
+        <div class="card">
+
+            <h2>🧾 GST Calculator</h2>
+
+            <p class="card-desc">
+                Instantly calculate GST amount and total billing value.
+            </p>
+
+            <div class="input-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="gstAmount" placeholder="1000">
+            </div>
+
+            <div class="input-group">
+                <label>GST Rate (%)</label>
+
+                <select id="gstRate">
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18">18%</option>
+                    <option value="28">28%</option>
+                </select>
+
+            </div>
+
+            <button onclick="calculateGST()">
+                Calculate GST
+            </button>
+
+            <div class="result" id="gstResult">
+                GST result will appear here.
+            </div>
+
+        </div>
+
+        <!-- EMI -->
+
+        <div class="card">
+
+            <h2>💳 EMI Calculator</h2>
+
+            <p class="card-desc">
+                Get monthly EMI and repayment details instantly.
+            </p>
+
+            <div class="input-group">
+                <label>Loan Amount (₹)</label>
+                <input type="number" id="loanAmount" placeholder="500000">
+            </div>
+
+            <div class="input-group">
+                <label>Interest Rate (%)</label>
+                <input type="number" id="loanRate" placeholder="10">
+            </div>
+
+            <div class="input-group">
+                <label>Loan Tenure (Years)</label>
+                <input type="number" id="loanYears" placeholder="5">
+            </div>
+
+            <button onclick="calculateEMI()">
+                Calculate EMI
+            </button>
+
+            <div class="result" id="emiResult">
+                EMI result will appear here.
+            </div>
+
+        </div>
+
+        <!-- AGE -->
+
+        <div class="card">
+
+            <h2>🎂 Age Calculator</h2>
+
+            <p class="card-desc">
+                Easy DOB selector with modern dropdown system.
+            </p>
+
+            <div class="input-group">
+                <label>Select Day</label>
+
+                <select id="birthDay">
+                    <option value="">Day</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Select Month</label>
+
+                <select id="birthMonth">
+
+                    <option value="">Month</option>
+
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10">November</option>
+                    <option value="11">December</option>
+
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Select Year</label>
+
+                <select id="birthYear">
+                    <option value="">Year</option>
+                </select>
+            </div>
+
+            <button onclick="calculateAge()">
+                Calculate Age
+            </button>
+
+            <div class="result" id="ageResult">
+                Age result will appear here.
+            </div>
+
+        </div>
+
+        <!-- BMI -->
+
+        <div class="card">
+
+            <h2>💪 BMI Calculator</h2>
+
+            <p class="card-desc">
+                Check your Body Mass Index and health category instantly.
+            </p>
+
+            <div class="input-group">
+                <label>Height (CM)</label>
+                <input type="number" id="bmiHeight" placeholder="170">
+            </div>
+
+            <div class="input-group">
+                <label>Weight (KG)</label>
+                <input type="number" id="bmiWeight" placeholder="70">
+            </div>
+
+            <button onclick="calculateBMI()">
+                Calculate BMI
+            </button>
+
+            <div class="result" id="bmiResult">
+                BMI result will appear here.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Built with HTML5 • CSS3 • Vanilla JavaScript
+    </div>
+
+</div>
+
+<script>
+
+/* ========================== */
+/* AUTO DAY & YEAR GENERATOR */
+/* ========================== */
+
+let daySelect =
+document.getElementById("birthDay");
+
+for(let i = 1; i <= 31; i++){
+
+    daySelect.innerHTML +=
+    `<option value="${i}">${i}</option>`;
+}
+
+let yearSelect =
+document.getElementById("birthYear");
+
+let currentYear =
+new Date().getFullYear();
+
+for(let y = currentYear; y >= 1950; y--){
+
+    yearSelect.innerHTML +=
+    `<option value="${y}">${y}</option>`;
+}
+
+/* ========================== */
+/* SIP CALCULATOR */
+/* ========================== */
+
+function calculateSIP(){
+
+    let amount =
+    parseFloat(document.getElementById("sipAmount").value);
+
+    let rate =
+    parseFloat(document.getElementById("sipRate").value);
+
+    let years =
+    parseFloat(document.getElementById("sipYears").value);
+
+    let monthlyRate = rate / 12 / 100;
+    let months = years * 12;
+
+    let invested = amount * months;
+
+    let futureValue =
+    amount *
+    (((Math.pow(1 + monthlyRate, months)) - 1)
+    / monthlyRate) *
+    (1 + monthlyRate);
+
+    let returns = futureValue - invested;
+
+    document.getElementById("sipResult").innerHTML = `
+        <b>Total Invested:</b> ₹${invested.toFixed(0)} <br>
+        <b>Estimated Returns:</b> ₹${returns.toFixed(0)} <br>
+        <b>Maturity Value:</b> ₹${futureValue.toFixed(0)}
+    `;
+}
+
+/* ========================== */
+/* GST CALCULATOR */
+/* ========================== */
+
+function calculateGST(){
+
+    let amount =
+    parseFloat(document.getElementById("gstAmount").value);
+
+    let rate =
+    parseFloat(document.getElementById("gstRate").value);
+
+    let gst = (amount * rate) / 100;
+    let total = amount + gst;
+
+    document.getElementById("gstResult").innerHTML = `
+        <b>Original Amount:</b> ₹${amount.toFixed(2)} <br>
+        <b>GST Amount:</b> ₹${gst.toFixed(2)} <br>
+        <b>Total Amount:</b> ₹${total.toFixed(2)}
+    `;
+}
+
+/* ========================== */
+/* EMI CALCULATOR */
+/* ========================== */
+
+function calculateEMI(){
+
+    let principal =
+    parseFloat(document.getElementById("loanAmount").value);
+
+    let annualRate =
+    parseFloat(document.getElementById("loanRate").value);
+
+    let years =
+    parseFloat(document.getElementById("loanYears").value);
+
+    let monthlyRate = annualRate / 12 / 100;
+    let months = years * 12;
+
+    let emi =
+    (principal * monthlyRate *
+    Math.pow(1 + monthlyRate, months)) /
+
+    (Math.pow(1 + monthlyRate, months) - 1);
+
+    let totalPayment = emi * months;
+    let interest = totalPayment - principal;
+
+    document.getElementById("emiResult").innerHTML = `
+        <b>Monthly EMI:</b> ₹${emi.toFixed(0)} <br>
+        <b>Total Interest:</b> ₹${interest.toFixed(0)} <br>
+        <b>Total Payment:</b> ₹${totalPayment.toFixed(0)}
+    `;
+}
+
+/* ========================== */
+/* AGE CALCULATOR */
+/* ========================== */
+
+function calculateAge(){
+
+    let day =
+    document.getElementById("birthDay").value;
+
+    let month =
+    document.getElementById("birthMonth").value;
+
+    let year =
+    document.getElementById("birthYear").value;
+
+    if(!day || !month || !year){
+
+        document.getElementById("ageResult").innerHTML =
+        "⚠️ Please select complete birth date.";
+
+        return;
+    }
+
+    let dob =
+    new Date(year, month, day);
+
+    let today =
+    new Date();
+
+    let years =
+    today.getFullYear() - dob.getFullYear();
+
+    let months =
+    today.getMonth() - dob.getMonth();
+
+    let days =
+    today.getDate() - dob.getDate();
+
+    if(days < 0){
+
+        months--;
+        days += 30;
+    }
+
+    if(months < 0){
+
+        years--;
+        months += 12;
+    }
+
+    document.getElementById("ageResult").innerHTML = `
+
+        <div style="
+            font-size:2rem;
+            font-weight:700;
+            color:#22c55e;
+            margin-bottom:10px;
+        ">
+            ${years} Years
+        </div>
+
+        <div style="
+            font-size:1.1rem;
+            margin-bottom:8px;
+        ">
+            ${months} Months ${days} Days
+        </div>
+
+        <div style="
+            color:#cbd5e1;
+            font-size:0.95rem;
+        ">
+            🎉 Your exact age calculated successfully.
+        </div>
+
+    `;
+}
+
+/* ========================== */
+/* BMI CALCULATOR */
+/* ========================== */
+
+function calculateBMI(){
+
+    let height =
+    parseFloat(document.getElementById("bmiHeight").value);
+
+    let weight =
+    parseFloat(document.getElementById("bmiWeight").value);
+
+    if(!height || !weight){
+
+        document.getElementById("bmiResult").innerHTML =
+        "⚠️ Please enter valid height and weight.";
+
+        return;
+    }
+
+    let bmi =
+    weight / ((height / 100) * (height / 100));
+
+    let category = "";
+    let color = "";
+
+    if(bmi < 18.5){
+
+        category = "Underweight";
+        color = "#facc15";
+
+    }else if(bmi < 25){
+
+        category = "Healthy";
+        color = "#22c55e";
+
+    }else if(bmi < 30){
+
+        category = "Overweight";
+        color = "#fb923c";
+
+    }else{
+
+        category = "Obese";
+        color = "#ef4444";
+    }
+
+    document.getElementById("bmiResult").innerHTML = `
+        <div style="
+            font-size:2rem;
+            font-weight:700;
+            color:${color};
+            margin-bottom:10px;
+        ">
+            ${bmi.toFixed(1)}
+        </div>
+
+        <div style="
+            font-size:1.1rem;
+            margin-bottom:8px;
+        ">
+            BMI Category:
+            <b style="color:${color}">
+                ${category}
+            </b>
+        </div>
+
+        <div style="
+            color:#cbd5e1;
+            font-size:0.92rem;
+        ">
+            Maintain healthy diet & regular exercise.
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
+native ads<script async="async" data-cfasync="false" src="https://pl29513780.effectivecpmnetwork.com/afa7b27389bdefa027708402092c9b49/invoke.js"></script>
+
+<div id="container-afa7b27389bdefa027708402092c9b49"></div>
